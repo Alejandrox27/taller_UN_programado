@@ -10,5 +10,7 @@ public class Main {
 
         String mensaje = cesar.descifrar_mensaje("KROD XQDO", 3);
         System.out.println(mensaje); // HOLA UNAL
+
+        System.out.println(cesar.cifrar_mensaje("HOLA UNAL", 3));
     }
 }

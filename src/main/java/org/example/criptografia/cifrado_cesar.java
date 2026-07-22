@@ -39,4 +39,34 @@ public class cifrado_cesar {
 
         return mensaje_descifrado.toString();
     };
+
+    public String cifrar_mensaje (String mensaje, int k) {
+        /*Este metodo es similar a descifrar mensaje, pero esta vez
+        * no se resta k, sino que se suma*/
+        StringBuilder mensaje_descifrado = new StringBuilder();
+
+        for (char letra: mensaje.toCharArray()) {
+            if (Character.isUpperCase(letra)) {
+                // En este caso no es necesario sumar 26,
+                // porque no habran numeros negativos. y por ejemplo el modulo de 26
+                // usando 10 es el mismo que usando 36
+                int posicion = letra - 'A';
+
+                int nueva_posicion = (posicion + k)%26;
+                char letra_descifrada = (char) (nueva_posicion + 'A');
+                mensaje_descifrado.append(letra_descifrada);
+
+            } else if (Character.isLowerCase(letra)) {
+                int posicion = letra - 'a';
+                int nueva_posicion = (posicion + k)%26;
+                char letra_descifrada = (char) (nueva_posicion + 'a');
+                mensaje_descifrado.append(letra_descifrada);
+
+            } else {
+                mensaje_descifrado.append(letra);
+            }
+        };
+
+        return mensaje_descifrado.toString();
+    }
 }
