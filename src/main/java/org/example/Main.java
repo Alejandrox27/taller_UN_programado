@@ -12,5 +12,7 @@ public class Main {
         System.out.println(mensaje); // HOLA UNAL
 
         System.out.println(cesar.cifrar_mensaje("HOLA UNAL", 3));
+
+        System.out.println(cesar.descifrar_mensaje("KROD XQDO"));
     }
 }

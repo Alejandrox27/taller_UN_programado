@@ -1,5 +1,8 @@
 package org.example.criptografia;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class cifrado_cesar {
     // Punto 5.1.1 cifrado Cesar: Romper un mensaje antiguo
 
@@ -40,6 +43,38 @@ public class cifrado_cesar {
         return mensaje_descifrado.toString();
     };
 
+    public List<String> descifrar_mensaje (String mensaje) {
+        List<String> mensajes_descifrados = new ArrayList<>();
+
+        for (int k = 0; k < 26; k++) {
+            StringBuilder mensaje_descifrado = new StringBuilder();
+
+            for (char letra: mensaje.toCharArray()) {
+                if (Character.isUpperCase(letra)) {
+                    int posicion = letra - 'A';
+
+                    int nueva_posicion = (posicion - k + 26)%26;
+                    char letra_descifrada = (char) (nueva_posicion + 'A');
+                    mensaje_descifrado.append(letra_descifrada);
+
+                } else if (Character.isLowerCase(letra)) {
+                    int posicion = letra - 'a';
+                    int nueva_posicion = (posicion - k + 26)%26;
+                    char letra_descifrada = (char) (nueva_posicion + 'a');
+                    mensaje_descifrado.append(letra_descifrada);
+
+                } else {
+                    mensaje_descifrado.append(letra);
+                }
+            }
+
+            mensajes_descifrados.add(mensaje_descifrado.toString());
+        }
+
+        return mensajes_descifrados;
+
+    };
+
     public String cifrar_mensaje (String mensaje, int k) {
         /*Este metodo es similar a descifrar mensaje, pero esta vez
         * no se resta k, sino que se suma*/
@@ -68,5 +103,5 @@ public class cifrado_cesar {
         };
 
         return mensaje_descifrado.toString();
-    }
+    };
 }
