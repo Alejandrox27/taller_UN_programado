@@ -1,0 +1,14 @@
+package org.example;
+
+import org.example.criptografia.cifrado_cesar;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Primero crear un objeto de la clase
+        cifrado_cesar cesar = new cifrado_cesar();
+
+        String mensaje = cesar.descifrar_mensaje("KROD XQDO", 3);
+        System.out.println(mensaje); // HOLA UNAL
+    }
+}

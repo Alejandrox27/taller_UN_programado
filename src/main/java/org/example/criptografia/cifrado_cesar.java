@@ -1,0 +1,42 @@
+package org.example.criptografia;
+
+public class cifrado_cesar {
+    // Punto 5.1.1 cifrado Cesar: Romper un mensaje antiguo
+
+    public String descifrar_mensaje (String mensaje, int k) {
+        StringBuilder mensaje_descifrado = new StringBuilder();
+
+        for (char letra: mensaje.toCharArray()) {
+            if (Character.isUpperCase(letra)) {
+                // JAVA se pueden hacer operaciones con variables tipo char
+                // para obtener la posicion ASCII de la letra, tomando referencia A
+                // 'A' tiene la posicion 0
+                int posicion = letra - 'A';
+                /*
+                La operación (posicion - k + 26)%26 sirve para restar el k a la posición
+                de la letra. Sin embargo, es posible que de un valor negativo, por tanto
+                se suma 26 y se complementa con el modulo 26 para que de la posición ASCII
+                de la letra, puesto que el abecedario en mayúsculas debería ir en círculos de
+                A a Z repitiéndose.
+                */
+                int nueva_posicion = (posicion - k + 26)%26;
+                // por ultimo, simplemente es retornar ese valor numérico a tipo char
+                char letra_descifrada = (char) (nueva_posicion + 'A');
+                mensaje_descifrado.append(letra_descifrada);
+
+            } else if (Character.isLowerCase(letra)) {
+                // El proceso es similar a las mayúsculas, ya que son iguales solo que
+                // en mayúsculas y minúsculas
+                int posicion = letra - 'a';
+                int nueva_posicion = (posicion - k + 26)%26;
+                char letra_descifrada = (char) (nueva_posicion + 'a');
+                mensaje_descifrado.append(letra_descifrada);
+
+            } else {
+                mensaje_descifrado.append(letra);
+            }
+        };
+
+        return mensaje_descifrado.toString();
+    };
+}
