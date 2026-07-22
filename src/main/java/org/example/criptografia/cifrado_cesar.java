@@ -3,9 +3,8 @@ package org.example.criptografia;
 import java.util.ArrayList;
 import java.util.List;
 
+// Punto 5.1.1 cifrado Cesar: Romper un mensaje antiguo
 public class cifrado_cesar {
-    // Punto 5.1.1 cifrado Cesar: Romper un mensaje antiguo
-
     public String descifrar_mensaje (String mensaje, int k) {
         StringBuilder mensaje_descifrado = new StringBuilder();
 

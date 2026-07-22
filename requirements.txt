@@ -1,0 +1,6 @@
+# Requerimientos del Proyecto
+# Lenguaje: Java JDK 25
+# Gestor de Construcción: Apache Maven (pom.xml)
+
+# Este proyecto no utiliza librerías externas.
+# Todas las funcionalidades utilizan la biblioteca estándar de Java (java.util, java.lang).
