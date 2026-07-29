@@ -35,7 +35,7 @@ public class TestDijkstra {
         if (!esperado.equals(camino)) {
             throw new AssertionError("Camino Portal -> Parque incorrecto. Esperado: " + esperado + ", Obtenido: " + camino);
         }
-        System.out.println("  ✅ testDistanciaPortalAParque: PASÓ");
+        System.out.println(" testDistanciaPortalAParque: PASÓ");
     }
 
     public static void testDistanciaMuseoAUniversidad() {
@@ -52,7 +52,7 @@ public class TestDijkstra {
         if (!esperado.equals(camino)) {
             throw new AssertionError("Camino Museo -> Universidad incorrecto. Esperado: " + esperado + ", Obtenido: " + camino);
         }
-        System.out.println("  ✅ testDistanciaMuseoAUniversidad: PASÓ");
+        System.out.println(" testDistanciaMuseoAUniversidad: PASÓ");
     }
 
     public static void testDistanciaOrigenIgualADestino() {
@@ -63,7 +63,7 @@ public class TestDijkstra {
         if (dist != 0) {
             throw new AssertionError("Distancia Centro -> Centro incorrecta. Esperado: 0, Obtenido: " + dist);
         }
-        System.out.println("  ✅ testDistanciaOrigenIgualADestino: PASÓ");
+        System.out.println(" testDistanciaOrigenIgualADestino: PASÓ");
     }
 
     public static void main(String[] args) {
@@ -75,6 +75,6 @@ public class TestDijkstra {
         testDistanciaMuseoAUniversidad();
         testDistanciaOrigenIgualADestino();
 
-        System.out.println("\nTodas las pruebas de Dijkstra se ejecutaron con éxito. ✅\n");
+        System.out.println("\nTodas las pruebas de Dijkstra se ejecutaron con éxito.\n");
     }
 }

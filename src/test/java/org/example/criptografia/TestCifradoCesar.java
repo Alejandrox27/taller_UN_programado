@@ -27,10 +27,10 @@ public class TestCifradoCesar {
         System.out.println("  - Esperado: '" + cifradoEsperado + "'");
         System.out.println("  - Obtenido: '" + cifradoObtenido + "'");
         if (cifradoEsperado.equals(cifradoObtenido)) {
-            System.out.println("  -> RESULTADO: PASÓ ✅\n");
+            System.out.println("  -> RESULTADO: PASÓ\n");
             pruebasExitosas++;
         } else {
-            System.out.println("  -> RESULTADO: FALLÓ ❌\n");
+            System.out.println("  -> RESULTADO: FALLÓ\n");
         }
 
         // Prueba 2: Descifrar mensaje con clave conocida
@@ -42,10 +42,10 @@ public class TestCifradoCesar {
         System.out.println("  - Esperado: '" + descifradoEsperado + "'");
         System.out.println("  - Obtenido: '" + descifradoObtenido + "'");
         if (descifradoEsperado.equals(descifradoObtenido)) {
-            System.out.println("  -> RESULTADO: PASÓ ✅\n");
+            System.out.println("  -> RESULTADO: PASÓ\n");
             pruebasExitosas++;
         } else {
-            System.out.println("  -> RESULTADO: FALLÓ ❌\n");
+            System.out.println("  -> RESULTADO: FALLÓ\n");
         }
 
         // Prueba 3: Descifrar mensaje por fuerza bruta
@@ -55,10 +55,10 @@ public class TestCifradoCesar {
         boolean encontrado = opciones.contains(original);
         if (encontrado && opciones.size() == 26) {
             System.out.println("  - El mensaje original fue encontrado en la clave k=" + desplazar);
-            System.out.println("  -> RESULTADO: PASÓ ✅\n");
+            System.out.println("  -> RESULTADO: PASÓ\n");
             pruebasExitosas++;
         } else {
-            System.out.println("  -> RESULTADO: FALLÓ ❌\n");
+            System.out.println("  -> RESULTADO: FALLÓ\n");
         }
 
         System.out.println("==========================================");

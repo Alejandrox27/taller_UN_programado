@@ -50,7 +50,7 @@ public class TestCerrarEstacion {
         if (!Integer.valueOf(8).equals(resultados.get(4).diferencia)) {
             throw new AssertionError("Resultado [4] diferencia incorrecta: " + resultados.get(4).diferencia);
         }
-        System.out.println("  ✅ testCierreCentroImpactoVariado: PASÓ");
+        System.out.println(" testCierreCentroImpactoVariado: PASÓ");
     }
 
     public static void testCierrePortalSinImpacto() {
@@ -72,7 +72,7 @@ public class TestCerrarEstacion {
                 throw new AssertionError("Se esperaba SIN CAMBIO pero fue: " + r.estado + " para " + r.origen + " -> " + r.destino);
             }
         }
-        System.out.println("  ✅ testCierrePortalSinImpacto: PASÓ");
+        System.out.println(" testCierrePortalSinImpacto: PASÓ");
     }
 
     public static void testCierreProvocaDesconexion() {
@@ -101,7 +101,7 @@ public class TestCerrarEstacion {
         if (!"SIN CAMBIO".equals(resultados.get(2).estado)) {
             throw new AssertionError("Resultado [2] debía ser SIN CAMBIO");
         }
-        System.out.println("  ✅ testCierreProvocaDesconexion: PASÓ");
+        System.out.println(" testCierreProvocaDesconexion: PASÓ");
     }
 
     public static void main(String[] args) {
@@ -113,6 +113,6 @@ public class TestCerrarEstacion {
         testCierrePortalSinImpacto();
         testCierreProvocaDesconexion();
 
-        System.out.println("\nTodas las pruebas de Cerrar Estación se ejecutaron con éxito. ✅\n");
+        System.out.println("\nTodas las pruebas de Cerrar Estación se ejecutaron con éxito.\n");
     }
 }

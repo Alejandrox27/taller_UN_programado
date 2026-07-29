@@ -14,7 +14,7 @@ public class TestMPCBasico {
         if (suma != nota) {
             throw new AssertionError("La suma de partes debe ser igual a la nota original. Esperado: " + nota + ", Obtenido: " + suma);
         }
-        System.out.println("  ✅ testGenerarPartesSumanLaNotaOriginal: PASÓ");
+        System.out.println(" testGenerarPartesSumanLaNotaOriginal: PASÓ");
     }
 
     public static void testEjemploMinimoDelEnunciado() {
@@ -27,7 +27,7 @@ public class TestMPCBasico {
         if (Math.abs(resultado.promedio - 37.5) > 0.0001) {
             throw new AssertionError("Promedio incorrecto. Esperado: 37.5, Obtenido: " + resultado.promedio);
         }
-        System.out.println("  ✅ testEjemploMinimoDelEnunciado: PASÓ");
+        System.out.println(" testEjemploMinimoDelEnunciado: PASÓ");
     }
 
     public static void testNingunServidorVeLaNotaOriginal() {
@@ -39,7 +39,7 @@ public class TestMPCBasico {
         if (s1 == nota && s2 == nota && s3 == nota) {
             throw new AssertionError("Las partes individuales no deberían revelar directamente la nota.");
         }
-        System.out.println("  ✅ testNingunServidorVeLaNotaOriginal: PASÓ");
+        System.out.println(" testNingunServidorVeLaNotaOriginal: PASÓ");
     }
 
     public static void testPromedioSinNotasLanzaError() {
@@ -47,7 +47,7 @@ public class TestMPCBasico {
             MPCBasico.calcularPromedio(0, 0);
             throw new AssertionError("Se esperaba IllegalArgumentException al calcular promedio sin notas.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("  ✅ testPromedioSinNotasLanzaError: PASÓ");
+            System.out.println(" testPromedioSinNotasLanzaError: PASÓ");
         }
     }
 
@@ -61,6 +61,6 @@ public class TestMPCBasico {
         testNingunServidorVeLaNotaOriginal();
         testPromedioSinNotasLanzaError();
 
-        System.out.println("\nTodas las pruebas de MPC Básico se ejecutaron con éxito. ✅\n");
+        System.out.println("\nTodas las pruebas de MPC Básico se ejecutaron con éxito.\n");
     }
 }

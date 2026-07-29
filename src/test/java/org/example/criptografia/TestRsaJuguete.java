@@ -8,7 +8,7 @@ public class TestRsaJuguete {
         if (mcd != 1) {
             throw new AssertionError("El MCD de 3120 y 17 debe ser 1. Obtenido: " + mcd);
         }
-        System.out.println("  ✅ testGcdAlgoritmoEuclides: PASÓ");
+        System.out.println(" testGcdAlgoritmoEuclides: PASÓ");
     }
 
     public static void testInversoModular() {
@@ -17,7 +17,7 @@ public class TestRsaJuguete {
         if (d != 2753) {
             throw new AssertionError("El inverso modular de e=17 mod 3120 debe ser 2753. Obtenido: " + d);
         }
-        System.out.println("  ✅ testInversoModular: PASÓ");
+        System.out.println(" testInversoModular: PASÓ");
     }
 
     public static void testPotenciacionModularCifradoYDescifrado() {
@@ -36,14 +36,14 @@ public class TestRsaJuguete {
         if (M_descifrado != 65) {
             throw new AssertionError("El descifrado de C=2790 debe regresar M=65. Obtenido: " + M_descifrado);
         }
-        System.out.println("  ✅ testPotenciacionModularCifradoYDescifrado: PASÓ");
+        System.out.println(" testPotenciacionModularCifradoYDescifrado: PASÓ");
     }
 
     public static void testMetodoCompletoRsa() {
         rsa_juguete rsa = new rsa_juguete();
         // Ejecución del método rsa completo para la salida por consola
         rsa.rsa(61, 53, 17, 65);
-        System.out.println("  ✅ testMetodoCompletoRsa: PASÓ");
+        System.out.println(" testMetodoCompletoRsa: PASÓ");
     }
 
     public static void testExponenteInvalidoExcepcion() {
@@ -52,7 +52,7 @@ public class TestRsaJuguete {
             rsa.rsa(61, 53, 18, 65); // 18 no es coprimo con 3120
             throw new AssertionError("Se esperaba IllegalArgumentException para e=18");
         } catch (IllegalArgumentException ex) {
-            System.out.println("  ✅ testExponenteInvalidoExcepcion: PASÓ");
+            System.out.println(" testExponenteInvalidoExcepcion: PASÓ");
         }
     }
 
@@ -67,6 +67,6 @@ public class TestRsaJuguete {
         testMetodoCompletoRsa();
         testExponenteInvalidoExcepcion();
 
-        System.out.println("\nTodas las pruebas de rsa_juguete se ejecutaron con éxito. ✅\n");
+        System.out.println("\nTodas las pruebas de rsa_juguete se ejecutaron con éxito.\n");
     }
 }

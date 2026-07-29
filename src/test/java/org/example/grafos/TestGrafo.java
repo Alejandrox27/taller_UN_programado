@@ -17,7 +17,7 @@ public class TestGrafo {
         if (g.vertices.get("B").size() != 1 || !g.vertices.get("B").get(0).destino.equals("A")) {
             throw new AssertionError("El grafo debe ser no dirigido (B debe tener arista hacia A).");
         }
-        System.out.println("  ✅ testCreacionGrafoYAristas: PASÓ");
+        System.out.println(" testCreacionGrafoYAristas: PASÓ");
     }
 
     public static void testDijkstraGrafoSencillo() {
@@ -38,7 +38,7 @@ public class TestGrafo {
         if (!esperado.equals(camino)) {
             throw new AssertionError("El camino esperado A -> B -> C no coincide. Obtenido: " + camino);
         }
-        System.out.println("  ✅ testDijkstraGrafoSencillo: PASÓ");
+        System.out.println(" testDijkstraGrafoSencillo: PASÓ");
     }
 
     public static void testGrafoDesconectado() {
@@ -57,7 +57,7 @@ public class TestGrafo {
         if (camino != null) {
             throw new AssertionError("El camino a un nodo inalcanzable C debe ser null.");
         }
-        System.out.println("  ✅ testGrafoDesconectado: PASÓ");
+        System.out.println(" testGrafoDesconectado: PASÓ");
     }
 
     public static void main(String[] args) {
@@ -69,6 +69,6 @@ public class TestGrafo {
         testDijkstraGrafoSencillo();
         testGrafoDesconectado();
 
-        System.out.println("\nTodas las pruebas de Grafo.java se ejecutaron con éxito. ✅\n");
+        System.out.println("\nTodas las pruebas de Grafo.java se ejecutaron con éxito.\n");
     }
 }
