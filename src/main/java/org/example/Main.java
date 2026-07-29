@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.boole.ShannonAlgoritmo;
 import org.example.criptografia.cifrado_cesar;
 import org.example.criptografia.rsa_juguete;
 import org.example.criptografia.MPCBasico;
@@ -21,6 +22,7 @@ public class Main {
         cifrado_cesar cesar = new cifrado_cesar();
         rsa_juguete rsaJuguete = new rsa_juguete();
         Tablas_de_verdad algebra_boole = new Tablas_de_verdad();
+        ShannonAlgoritmo shannon = new ShannonAlgoritmo();
 
         while (true) {
             System.out.println("==============================================");
@@ -33,8 +35,9 @@ public class Main {
             System.out.println("5. Analisis de Cerrar Estacion (CerrarEstacion.java)");
             System.out.println("6. Ver tablas de verdad (Tablas_de_verdad.java)");
             System.out.println("7. Algoritmo de Quine-McCluskey (QuineMcCluskey.java)");
+            System.out.println("8. Algoritmo de Shannon (ShannonAlgoritmo.java)");
             System.out.println("0. Salir");
-            System.out.print("Seleccione un ejercicio a ejecutar (0-7): ");
+            System.out.print("Seleccione un ejercicio a ejecutar (0-8): ");
 
             String opcion = scanner.nextLine().trim();
             System.out.println();
@@ -126,6 +129,9 @@ public class Main {
                         System.out.println("Error en la entrada: " + ex.getMessage());
                     }
                 }
+            } else if (opcion.equals("8")) {
+                shannon.tabla_de_simbolos("hola hola hola hola hola hola hola");
+
             } else if (opcion.equals("0")) {
                 System.out.println("Gracias por utilizar el sistema!");
                 break;
