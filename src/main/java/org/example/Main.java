@@ -130,12 +130,30 @@ public class Main {
                     }
                 }
             } else if (opcion.equals("8")) {
-                System.out.println("Ingrese el texto que quiera analizar:");
-                System.out.print(">> ");
-                String texto = scanner.nextLine();
+                System.out.println("=== Algoritmo de Shannon (Entropia) ===");
+                System.out.println("1. Analizar un texto");
+                System.out.println("2. Comparar dos textos");
+                System.out.print("Seleccione una opcion (1-2): ");
+                String subShannon = scanner.nextLine().trim();
 
-                shannon.algoritmoShannon(texto);
+                if (subShannon.equals("1")) {
+                    System.out.println("Ingrese el texto que quiera analizar:");
+                    System.out.print(">> ");
+                    String texto = scanner.nextLine();
+                    shannon.algoritmoShannon(texto);
+                } else if (subShannon.equals("2")) {
+                    System.out.println("Ingrese el primer texto:");
+                    System.out.print(">> ");
+                    String texto1 = scanner.nextLine();
 
+                    System.out.println("Ingrese el segundo texto:");
+                    System.out.print(">> ");
+                    String texto2 = scanner.nextLine();
+
+                    shannon.comparacionTextos(texto1, texto2);
+                } else {
+                    System.out.println("Opcion no valida.");
+                }
             } else if (opcion.equals("0")) {
                 System.out.println("Gracias por utilizar el sistema!");
                 break;

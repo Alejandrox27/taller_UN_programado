@@ -181,3 +181,26 @@ Se construye la tabla de cobertura de minterminos:
 #### 3. Verificacion Formal de Equivalencia
 La funcion simplificada $f_{\text{simp}}$ es algebraicamente equivalente a la funcion original $f_{\text{orig}}$ si y solo si sus tablas de verdad son identicas en todos sus $2^n$ puntos del dominio:
 $$\forall x \in \{0, 1\}^n, \quad f_{\text{orig}}(x) = f_{\text{simp}}(x)$$
+
+---
+
+### 3.3 Algoritmo de Shannon - Entropia de Informacion (`ShannonAlgoritmo.java`)
+
+La **Entropia de Shannon** $H(X)$ cuantifica la cantidad promedio de informacion o incertidumbre asociada a una fuente discreta de informacion $X$.
+
+#### 1. Frecuencia y Probabilidad de Simbolos
+Dado un texto o secuencia de entrada de longitud $N = |S|$, el alfabeto discreto de caracteres unicos es $\Sigma = \{c_1, c_2, \dots, c_k\}$.
+La frecuencia absoluta de cada caracter $c_i$ es $f(c_i) = \sum_{j=1}^N \mathbb{I}(S[j] = c_i)$.
+
+La probabilidad empírica de aparicion del simbolo $c_i$ se define como:
+$$p(c_i) = \frac{f(c_i)}{N}, \quad \text{donde } \sum_{i=1}^k p(c_i) = 1$$
+
+#### 2. Formula de la Entropia de Shannon
+La incertidumbre $H(X)$ medida en *bits por simbolo* se calcula mediante la formula de Shannon:
+$$H(X) = -\sum_{i=1}^k p(c_i) \log_2 p(c_i)$$
+
+#### 3. Propiedades y Comparacion de Textos
+- **Entropia Minima:** $H(X) = 0$ si y solo si el texto es constante/monotono ($p(c_1) = 1$), lo cual representa certidumbre total e informacion nula.
+- **Entropia Maxima:** $H(X) = \log_2 k$ cuando los $k$ simbolos son equiprobables ($p(c_i) = \frac{1}{k}$).
+- **Comparacion de Textos:** Dados dos textos $S_1$ y $S_2$, si $H(S_1) > H(S_2)$, entonces el texto $S_1$ posee mayor diversidad/aleatoriedad y menor redundancia de informacion que $S_2$.
+

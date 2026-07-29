@@ -47,6 +47,7 @@ Este repositorio contiene la solucion a los ejercicios del taller del tercer cor
 ### 3. Algebra de Boole (`src/main/java/org/example/boole/`)
 - [x] **Tablas de Verdad:** Evaluacion exhaustiva y especifica de expresiones booleanas (`Tablas_de_verdad.java`).
 - [x] **Algoritmo de Quine-McCluskey:** Simplificacion de funciones booleanas y verificacion de equivalencia (`QuineMcCluskey.java`).
+- [x] **Algoritmo de Shannon:** Entropia de informacion, analisis individual y comparacion de textos (`ShannonAlgoritmo.java`).
 
 ### 4. Computacion Cuantica (`src/main/java/org/example/cuantica/`)
 - [ ] *(Pendiente)* Ejercicios de Computacion Cuantica.
@@ -66,6 +67,7 @@ Este repositorio contiene la solucion a los ejercicios del taller del tercer cor
 - **Algebra de Boole:**
   - `src/test/java/org/example/boole/TestTablasDeVerdad.java`
   - `src/test/java/org/example/boole/TestQuineMcCluskey.java`
+  - `src/test/java/org/example/boole/TestShannonAlgoritmo.java`
 
 ---
 
@@ -92,7 +94,8 @@ taller_tercer_corte_didier_mejia/
     │   │   └── CerrarEstacion.java
     │   └── boole/
     │       ├── Tablas_de_verdad.java
-    │       └── QuineMcCluskey.java
+    │       ├── QuineMcCluskey.java
+    │       └── ShannonAlgoritmo.java
     └── test/java/org/example/
         ├── criptografia/
         │   ├── TestCifradoCesar.java
@@ -104,5 +107,6 @@ taller_tercer_corte_didier_mejia/
         │   └── TestCerrarEstacion.java
         └── boole/
             ├── TestTablasDeVerdad.java
-            └── TestQuineMcCluskey.java
+            ├── TestQuineMcCluskey.java
+            └── TestShannonAlgoritmo.java
 ```

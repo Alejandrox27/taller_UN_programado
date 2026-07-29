@@ -18,6 +18,7 @@ Todas las pruebas unitarias automatizadas estan implementadas en Java y se encue
 - **Algebra de Boole:**
   - `src/test/java/org/example/boole/TestTablasDeVerdad.java`
   - `src/test/java/org/example/boole/TestQuineMcCluskey.java`
+  - `src/test/java/org/example/boole/TestShannonAlgoritmo.java`
 
 ---
 
@@ -113,3 +114,14 @@ Aristas: `(Portal-Calle26:12)`, `(Portal-Museo:5)`, `(Museo-Calle26:8)`, `(Calle
 | `{1, 3, 5, 7}` | 3 ($A, B, C$) | `(C)` | **IGUALES (true)** |
 | `{0, 2, 4, 6}` | 3 ($A, B, C$) | `(NOT C)` | **IGUALES (true)** |
 | `{0, 1, 2, 3, 8, 9, 10, 11}` | 4 ($A, B, C, D$) | `(NOT B)` | **IGUALES (true)** |
+
+---
+
+### 8. Algoritmo de Shannon - Entropia de Informacion (`ShannonAlgoritmo.java`)
+
+| Caso de Prueba | Texto(s) de Entrada | Entropia Esperada ($H$) | Explicacion |
+| :--- | :--- | :--- | :--- |
+| **Texto Monotono** | `AAAAA` | **`0.000000`** | Solo 1 simbolo ($p(A)=1.0$), incertidumbre nula. |
+| **Texto Equiprobable** | `ABCD` | **`2.000000`** | 4 simbolos equiprobables ($p_i=0.25$), $H = -\sum 0.25 \log_2(0.25) = 2.0$. |
+| **Comparacion de Textos** | `Texto 1: ABCD`, `Texto 2: AAAA` | $H_1 = 2.0 > H_2 = 0.0$ | `Texto 1` posee mayor entropia e incertidumbre (menos repetitivo). |
+
