@@ -6,9 +6,14 @@ import org.example.criptografia.MPCBasico;
 import org.example.grafos.CerrarEstacion;
 import org.example.grafos.DijkstraDemo;
 import org.example.boole.Tablas_de_verdad;
+import org.example.boole.QuineMcCluskey;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,30 +22,29 @@ public class Main {
         rsa_juguete rsaJuguete = new rsa_juguete();
         Tablas_de_verdad algebra_boole = new Tablas_de_verdad();
 
-
         while (true) {
             System.out.println("==============================================");
-            System.out.println("  TALLER TERCER CORTE - MATEMÁTICAS DISCRETAS  ");
+            System.out.println("  TALLER TERCER CORTE - MATEMATICAS DISCRETAS  ");
             System.out.println("==============================================");
-            System.out.println("1. Cifrado César (cifrado_cesar.java)");
+            System.out.println("1. Cifrado Cesar (cifrado_cesar.java)");
             System.out.println("2. RSA de Juguete (rsa_juguete.java)");
-            System.out.println("3. MPC Básico - Suma y Promedio (MPCBasico.java)");
+            System.out.println("3. MPC Basico - Suma y Promedio (MPCBasico.java)");
             System.out.println("4. Algoritmo de Dijkstra (DijkstraDemo.java)");
-            System.out.println("5. Análisis de Cerrar Estación (CerrarEstacion.java)");
-            System.out.println("6. Ver tablas de verdad");
-
+            System.out.println("5. Analisis de Cerrar Estacion (CerrarEstacion.java)");
+            System.out.println("6. Ver tablas de verdad (Tablas_de_verdad.java)");
+            System.out.println("7. Algoritmo de Quine-McCluskey (QuineMcCluskey.java)");
             System.out.println("0. Salir");
-            System.out.print("Seleccione un ejercicio a ejecutar (1-6): ");
+            System.out.print("Seleccione un ejercicio a ejecutar (0-7): ");
 
             String opcion = scanner.nextLine().trim();
             System.out.println();
 
             if (opcion.equals("1")) {
-                System.out.println("=== Cifrado César ===");
+                System.out.println("=== Cifrado Cesar ===");
                 System.out.println("1. Cifrar texto");
                 System.out.println("2. Descifrar texto");
                 System.out.println("3. Fuerza bruta (26 opciones)");
-                System.out.print("Seleccione una opción: ");
+                System.out.print("Seleccione una opcion: ");
                 String sub = scanner.nextLine().trim();
                 if (sub.equals("1")) {
                     System.out.print("Texto a cifrar: ");
@@ -76,7 +80,7 @@ public class Main {
                 String eStr = scanner.nextLine().trim();
                 int e = eStr.isEmpty() ? 17 : Integer.parseInt(eStr);
 
-                System.out.print("Ingrese mensaje numérico M (por defecto 65): ");
+                System.out.print("Ingrese mensaje numerico M (por defecto 65): ");
                 String mStr = scanner.nextLine().trim();
                 int m = mStr.isEmpty() ? 65 : Integer.parseInt(mStr);
 
@@ -93,11 +97,40 @@ public class Main {
                 CerrarEstacion.main(new String[0]);
             } else if (opcion.equals("6")) {
                 algebra_boole.menu();
+            } else if (opcion.equals("7")) {
+                System.out.println("=== Algoritmo de Quine-McCluskey ===");
+                System.out.println("1. Ejecutar casos de demostracion predefinidos");
+                System.out.println("2. Ingresar minterminos personalizados");
+                System.out.print("Seleccione una opcion (1-2): ");
+                String subQM = scanner.nextLine().trim();
+                if (subQM.equals("1")) {
+                    QuineMcCluskey.main(new String[0]);
+                } else if (subQM.equals("2")) {
+                    try {
+                        System.out.print("Ingrese el numero de variables (ej. 3 o 4): ");
+                        int numVars = Integer.parseInt(scanner.nextLine().trim());
+
+                        System.out.print("Ingrese los minterminos separados por comas (ej. 1, 3, 5, 7): ");
+                        String minInput = scanner.nextLine().trim();
+                        String[] tokens = minInput.split(",");
+                        Set<Integer> minset = new HashSet<>();
+                        for (String t : tokens) {
+                            if (!t.trim().isEmpty()) {
+                                minset.add(Integer.parseInt(t.trim()));
+                            }
+                        }
+
+                        List<String> nombresVars = Arrays.asList("A", "B", "C", "D", "E", "F").subList(0, numVars);
+                        QuineMcCluskey.mostrarCaso(minset, numVars, nombresVars);
+                    } catch (Exception ex) {
+                        System.out.println("Error en la entrada: " + ex.getMessage());
+                    }
+                }
             } else if (opcion.equals("0")) {
-                System.out.println("¡Gracias por utilizar el sistema!");
+                System.out.println("Gracias por utilizar el sistema!");
                 break;
             } else {
-                System.out.println("Opción no válida. Intente nuevamente.\n");
+                System.out.println("Opcion no valida. Intente nuevamente.\n");
             }
             System.out.println();
         }
