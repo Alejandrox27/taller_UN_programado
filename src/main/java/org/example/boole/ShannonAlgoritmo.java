@@ -8,7 +8,7 @@ import java.math.*;
 
 public class ShannonAlgoritmo {
 
-    public void tabla_de_simbolos(String texto_a_analizar) {
+    public void algoritmoShannon(String texto_a_analizar) {
         Map<Character, Integer> caracteres = new HashMap<>();
         int total_caracteres = texto_a_analizar.length();
         List<Double> probabilidades_de_aparicion = new ArrayList<>();
@@ -33,7 +33,15 @@ public class ShannonAlgoritmo {
         }
 
         // Calcular entropia de Shannon usando la ecuación y la libreria Math de java
-        
+        // H = −∑ p(pi) log2(p(pi))
+        double resultado_ecuacion = 0;
+        for (int i = 0; i < probabilidades_de_aparicion.size(); i++) {
+            double probabilidad = probabilidades_de_aparicion.get(i);
+            resultado_ecuacion += ((probabilidad) * (Math.log(probabilidad)/Math.log(2)) );
+        }
+        resultado_ecuacion = (-1) * (resultado_ecuacion);
+        System.out.println("Resultado del calculo de la entropía de Shannon:");
+        System.out.printf("H = %f", resultado_ecuacion);
 
     }
 }

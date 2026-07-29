@@ -130,7 +130,11 @@ public class Main {
                     }
                 }
             } else if (opcion.equals("8")) {
-                shannon.tabla_de_simbolos("hola hola hola hola hola hola hola");
+                System.out.println("Ingrese el texto que quiera analizar:");
+                System.out.print(">> ");
+                String texto = scanner.nextLine();
+
+                shannon.algoritmoShannon(texto);
 
             } else if (opcion.equals("0")) {
                 System.out.println("Gracias por utilizar el sistema!");
