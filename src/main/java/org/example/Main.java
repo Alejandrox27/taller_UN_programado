@@ -5,6 +5,7 @@ import org.example.criptografia.rsa_juguete;
 import org.example.criptografia.MPCBasico;
 import org.example.grafos.CerrarEstacion;
 import org.example.grafos.DijkstraDemo;
+import org.example.boole.Tablas_de_verdad;
 
 import java.util.List;
 import java.util.Scanner;
@@ -14,6 +15,8 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         cifrado_cesar cesar = new cifrado_cesar();
         rsa_juguete rsaJuguete = new rsa_juguete();
+        Tablas_de_verdad algebra_boole = new Tablas_de_verdad();
+
 
         while (true) {
             System.out.println("==============================================");
@@ -24,7 +27,9 @@ public class Main {
             System.out.println("3. MPC Básico - Suma y Promedio (MPCBasico.java)");
             System.out.println("4. Algoritmo de Dijkstra (DijkstraDemo.java)");
             System.out.println("5. Análisis de Cerrar Estación (CerrarEstacion.java)");
-            System.out.println("6. Salir");
+            System.out.println("6. Ver tablas de verdad");
+
+            System.out.println("0. Salir");
             System.out.print("Seleccione un ejercicio a ejecutar (1-6): ");
 
             String opcion = scanner.nextLine().trim();
@@ -87,6 +92,8 @@ public class Main {
             } else if (opcion.equals("5")) {
                 CerrarEstacion.main(new String[0]);
             } else if (opcion.equals("6")) {
+                algebra_boole.resolver_expresion_exhaustiva();
+            } else if (opcion.equals("0")) {
                 System.out.println("¡Gracias por utilizar el sistema!");
                 break;
             } else {
