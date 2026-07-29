@@ -115,4 +115,26 @@ public class Tablas_de_verdad {
 
 
     }
+
+    public void menu () {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Seleccionar lo que desea: ");
+        System.out.println("1. Mostrar tabla de verdad para una expresion");
+        System.out.println("2. Mostrar el resultado de una expresión dados A,B,C y D");
+        System.out.print(">> ");
+
+
+        int opcion = scanner.nextInt();
+        System.out.println();
+
+        switch (opcion) {
+            case 1:
+                resolver_expresion_exhaustiva();
+                break;
+            case 2:
+                resolver_expresion_especifica();
+                break;
+        }
+    }
 }

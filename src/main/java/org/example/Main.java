@@ -92,7 +92,7 @@ public class Main {
             } else if (opcion.equals("5")) {
                 CerrarEstacion.main(new String[0]);
             } else if (opcion.equals("6")) {
-                algebra_boole.resolver_expresion_especifica();
+                algebra_boole.menu();
             } else if (opcion.equals("0")) {
                 System.out.println("¡Gracias por utilizar el sistema!");
                 break;
