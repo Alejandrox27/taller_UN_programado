@@ -12,7 +12,9 @@ public class ShannonAlgoritmo {
     public Map<Character, Integer> contarFrecuencias(String texto_a_analizar) {
         Map<Character, Integer> caracteres = new HashMap<>();
 
+        // recorre el texto, convertido en una lista de caracteres
         for (char caracter : texto_a_analizar.toCharArray()) {
+            // suma +1 si el caracter esta en el HASHMAP, sino lo coloca y por defecto lo deja en 1
             caracteres.put(caracter, caracteres.getOrDefault(caracter, 0) + 1);
         }
 
@@ -23,11 +25,12 @@ public class ShannonAlgoritmo {
     public Map<Character, Double> calcularProbabilidades(Map<Character, Integer> frecuencias, int total_caracteres) {
         Map<Character, Double> probabilidades = new HashMap<>();
 
+        // del HASHMAP de frecuencias, toma cada frecuencia y la divide por el total de caracteres, por cada caracter
         for (Map.Entry<Character, Integer> entry : frecuencias.entrySet()) {
             double probabilidad = (double) entry.getValue() / total_caracteres;
             probabilidades.put(entry.getKey(), probabilidad);
         }
-
+        // devuelve un HASHMAP de todas las probabilidades por caracter
         return probabilidades;
     }
 

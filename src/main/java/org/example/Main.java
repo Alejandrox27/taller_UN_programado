@@ -18,6 +18,7 @@ import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
+        // Menú añadido para que el usuario pueda probar a su gusto cada tema
         Scanner scanner = new Scanner(System.in);
         cifrado_cesar cesar = new cifrado_cesar();
         rsa_juguete rsaJuguete = new rsa_juguete();
@@ -39,9 +40,12 @@ public class Main {
             System.out.println("0. Salir");
             System.out.print("Seleccione un ejercicio a ejecutar (0-8): ");
 
+            // elige una opción entre las disponibles
             String opcion = scanner.nextLine().trim();
             System.out.println();
 
+
+            //dependiendo de la opción se ejecuta alguno de los temas
             if (opcion.equals("1")) {
                 System.out.println("=== Cifrado Cesar ===");
                 System.out.println("1. Cifrar texto");

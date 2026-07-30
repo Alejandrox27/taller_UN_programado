@@ -28,11 +28,28 @@ public class Tablas_de_verdad {
         }
     }
 
+    // Se usa un FunctionalInterface para evaluar una función simplemente colocandola
+    // dentro de la expresión (a,b,c,d) -> (a && b) || !c
+    // expresion.evaluar() toma 4 valores que se pasan dentro del paréntesis
+    // esa función evalua dependiendo de la expresión que se le haya dado, en este caso: -> (a && b) || !c
+    // finalmente devuelve el resultado de usar los parámetros en la expresión
     @FunctionalInterface
     interface ExpresionBooleana {
         boolean evaluar(boolean a, boolean b, boolean c, boolean d);
     }
 
+    // Método para imprimir la tabla de verdad
+    /*
+    * El numero de la letra D se saca con: (i % 2) porque siempre intercala entre 1 y 0, por esto
+    * se saca el modulo de i para 2 simplemente
+    *
+    * El número de la letra C cambia cada 2 pasos, entonces primero se divide 2 y luego modulo 2 (0,0,1,1,0,0,...)
+    *
+    * El número de la letra B cambia cada 4 pasos, por lo que se divide en 4 y modeulo 2 (0,0,0,0,1,1,1,1,0,...)
+    *
+    * El número de la letra A cambia cada 8 pasos, en la primera mitad es 0 y en la otra mitad es 1 siempre
+    * por tanto se hace lo mismo pero dividiendo en 8 y luego modulo 0
+    * */
     public static void crearTabla(String titulo, ExpresionBooleana expresion) {
         System.out.println("A | B | C | D | " + titulo);
         System.out.println("-------------------------------");
@@ -53,6 +70,10 @@ public class Tablas_de_verdad {
 
     }
 
+    // se usa la sobrecarga para usar la misma función de crear tabla, pero esta
+    // se le pasan más parametros para una busqueda más especifica
+    // se evalua solo para esos 4 valores (1/0)
+    // y simplemente se imprimen
     public static void crearTabla(String titulo, ExpresionBooleana expresion, int a, int b, int c, int d) {
         boolean condA = a == 1;
         boolean condB = b == 1;
